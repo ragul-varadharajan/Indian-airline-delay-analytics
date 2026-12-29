@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "matrix",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "width": 610,
+    "height": 330,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "airport_month"
+                    }
+                  },
+                  "Property": "airline"
+                }
+              },
+              "queryRef": "airport_month.airline"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "airport_month"
+                    }
+                  },
+                  "Property": "airport"
+                }
+              },
+              "queryRef": "airport_month.airport"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "airport_month"
+                    }
+                  },
+                  "Property": "Airport on-time %"
+                }
+              },
+              "queryRef": "airport_month.Airport on-time %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Airline on-time % at each airport'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "reasonbar",
+  "position": {
+    "x": 650,
+    "y": 20,
+    "width": 610,
+    "height": 330,
+    "z": 0,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "delay_reason"
+                    }
+                  },
+                  "Property": "reason"
+                }
+              },
+              "queryRef": "delay_reason.reason"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "delay_reason"
+                    }
+                  },
+                  "Property": "Delay share %"
+                }
+              },
+              "queryRef": "delay_reason.Delay share %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Why flights are delayed (% share)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

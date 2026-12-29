@@ -1,0 +1,29 @@
+table delay_reason
+
+	measure 'Delay share %' = AVERAGE(delay_reason[share_pct])
+		formatString: 0.0
+
+	column month
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	column share_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: share_pct
+
+	partition delay_reason = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/ragul-varadharajan/Indian-airline-delay-analytics/main/data/clean/delay_reason.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source),
+				    Typed = Table.TransformColumnTypes(Headers, {{"month", type date}, {"reason", type text}, {"share_pct", type number}}, "en-US")
+				in
+				    Typed

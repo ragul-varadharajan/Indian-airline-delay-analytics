@@ -1,0 +1,34 @@
+table airport_month
+
+	measure 'Airport on-time %' = AVERAGE(airport_month[otp_pct])
+		formatString: 0.0
+
+	column month
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month
+
+	column airport
+		dataType: string
+		summarizeBy: none
+		sourceColumn: airport
+
+	column airline
+		dataType: string
+		summarizeBy: none
+		sourceColumn: airline
+
+	column otp_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: otp_pct
+
+	partition airport_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/ragul-varadharajan/Indian-airline-delay-analytics/main/data/clean/airport_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source),
+				    Typed = Table.TransformColumnTypes(Headers, {{"month", type date}, {"airport", type text}, {"airline", type text}, {"otp_pct", type number}}, "en-US")
+				in
+				    Typed

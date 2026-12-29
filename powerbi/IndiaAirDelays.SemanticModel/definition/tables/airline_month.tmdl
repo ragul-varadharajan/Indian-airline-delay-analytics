@@ -1,0 +1,53 @@
+table airline_month
+
+	measure 'On-time %' = AVERAGE(airline_month[otp_pct])
+		formatString: 0.0
+
+	measure 'Cancellation %' = AVERAGE(airline_month[cancel_pct])
+		formatString: 0.00
+
+	measure 'Complaints per 10k' = AVERAGE(airline_month[complaints_per_10k])
+		formatString: 0.00
+
+	measure 'Market share %' = AVERAGE(airline_month[market_share_pct])
+		formatString: 0.0
+
+	column month
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: month
+
+	column airline
+		dataType: string
+		summarizeBy: none
+		sourceColumn: airline
+
+	column otp_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: otp_pct
+
+	column cancel_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: cancel_pct
+
+	column complaints_per_10k
+		dataType: double
+		summarizeBy: none
+		sourceColumn: complaints_per_10k
+
+	column market_share_pct
+		dataType: double
+		summarizeBy: none
+		sourceColumn: market_share_pct
+
+	partition airline_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/ragul-varadharajan/Indian-airline-delay-analytics/main/data/clean/airline_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source),
+				    Typed = Table.TransformColumnTypes(Headers, {{"month", type date}, {"airline", type text}, {"otp_pct", type number}, {"cancel_pct", type number}, {"complaints_per_10k", type number}, {"market_share_pct", type number}}, "en-US")
+				in
+				    Typed
