@@ -32,5 +32,3 @@ Open `powerbi/IndiaAirDelays.pbip` in Power BI Desktop and click **Refresh**. If
 
 ## Data
 DGCA monthly traffic reports, compiled by [knowmoreindia/aviation-data](https://github.com/knowmoreindia/aviation-data), licensed CC BY 4.0. Filtered and reshaped here.
-
-Built with AI assistance.
