@@ -83,6 +83,17 @@
                   "Value": "'Airline on-time % at each airport'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#333333'"
+                    }
+                  }
+                }
+              }
             }
           }
         }

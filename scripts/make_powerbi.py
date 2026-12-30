@@ -53,7 +53,7 @@ def visual(page, name, kind, x, y, wd, ht, title, roles):
         "position": {"x": x, "y": y, "width": wd, "height": ht, "z": 0, "tabOrder": 0},
         "visual": {"visualType": kind,
                    "query": {"queryState": {k: {"projections": v} for k, v in roles.items()}},
-                   "visualContainerObjects": {"title": [{"properties": {"show": lit("true"), "text": lit(f"'{title}'")}}]}}})
+                   "visualContainerObjects": {"title": [{"properties": {"show": lit("true"), "text": lit(f"'{title}'"), "fontColor": {"solid": {"color": lit("'#333333'")}}}}]}}})
 
 w(f"{r}/definition.pbir", {"$schema": S+"item/report/definitionProperties/2.0.0/schema.json", "version": "4.0",
                            "datasetReference": {"byPath": {"path": f"../{m}"}}})
